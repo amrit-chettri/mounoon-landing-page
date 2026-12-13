@@ -1,0 +1,7 @@
+# RestoFlow landing page
+Based on the supplied white/navy/orange restaurant SaaS reference, without testimonials. Inter throughout. Navy ink #141b2b, orange #f76232 for calls to action, off-white #fbfaf8 and warm gray outlines. Use a 1200px centered layout, quiet spacing, fine borders, rounded panels and a subtle warm cream hero glow. Large left-aligned hero copy, dashboard and guest-menu screens on a grid-backed navy stage. Product visuals show sample data and use original food photography. Five feature cards in a 6-column bento, three equal pricing cards, edit-ready FAQ accordion, and navy closing CTA. On smaller screens stack content and keep controls touch-sized. No product promises beyond the supplied feature list; no fake proof or external product routes. The product URL and three FAQ answers live in one editable config file.
+
+## Motion
+Keep the existing layout. Use a gently damped wheel scroll with native touch, keyboard, and scrollbar input. Anchor links ease to their destination without changing browser history or Back behavior. Below-the-fold elements reveal once with a small rise and opacity transition, with feature, setup and pricing cards cascading row by row. The hero settles in once on load. Reduced-motion users get native scroll and no reveal effects.
+
+On pointer hover, feature and pricing cards lift and peel away from two warm paper layers, like a card pulled from a deck. Alternate the tilt direction; keep the grid fixed, use a smooth return, and leave touch and reduced-motion layouts unchanged.

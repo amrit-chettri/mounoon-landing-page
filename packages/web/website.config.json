@@ -1,0 +1,6 @@
+{
+  "id": "website",
+  "name": "RestoFlow",
+  "description": "Restaurant menus, QR payments, sales and tables in one place.",
+  "port": 4200
+}
