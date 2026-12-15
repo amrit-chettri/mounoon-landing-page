@@ -19,7 +19,7 @@ const steps = [
 ];
 const paidFeatures = ['Restaurant admin panel', 'Your own restaurant menu QR', 'Dedicated restaurant payment QR', 'Daily, weekly and monthly sales records', 'Multiple admin panels'];
 const plans = [
-  { name: 'Demo', note: 'Try it for a week.', price: '₹0', interval: '/ 1 week', billed: 'One week free', features: ['7 days to explore RestoFlow'], cta: 'Start free demo', primary: false },
+  { name: 'Demo', note: 'Try it for a week.', price: '₹0', interval: '/ 1 week', billed: 'One week free', features: ['7 days to explore mounoon'], cta: 'Start free demo', primary: false },
   { name: 'Monthly', note: 'Pay one month at a time.', price: '₹3,500', interval: '/ month', billed: 'Billed monthly', features: paidFeatures, cta: 'Choose monthly', primary: false },
   { name: 'Yearly', note: 'The same tools at a lower rate.', price: '₹3,099', interval: '/ month', billed: '₹37,188 billed once per year', features: paidFeatures, cta: 'Choose yearly', primary: true },
 ];
@@ -31,7 +31,7 @@ export default function Landing() {
   return <>
     <a className="skip" href="#main">Skip to content</a>
     <header className="header" id="top" tabIndex={-1}><div className="wrap header-inner">
-      <a href="#top" aria-label="RestoFlow home"><Brand /></a>
+      <a href="#top" aria-label="mounoon home"><Brand /></a>
       <button type="button" className="mobile-toggle" onClick={() => setMobileNav(!mobileNav)} aria-label={mobileNav ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNav} aria-controls="site-nav">{mobileNav ? <X size={23} /> : <Menu size={23} />}</button>
       <nav id="site-nav" className={mobileNav ? 'navbar is-open' : 'navbar'} aria-label="Main navigation">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMobileNav(false)}>{label}</a>)}<a className="mobile-product" href={productDestination} onClick={() => setMobileNav(false)}>Open product <ArrowUpRight size={15} /></a></nav>
       <div className="header-actions"><a href={productDestination}>Open product <ArrowUpRight size={14} /></a><a className="btn btn-orange btn-sm" href="#pricing">Try free <ArrowRight size={15} /></a></div>
@@ -71,8 +71,8 @@ export default function Landing() {
         <div className="faq-list" data-reveal>{faqs.map(({question, answer}, i) => <details name="faq" key={question}><summary><span><small>0{i+1}</small>{question}</span><ChevronDown size={18} /></summary><div className="faq-answer">{answer}</div></details>)}</div>
       </div></section>
 
-      <section className="product" id="product" tabIndex={-1}><div className="wrap"><div className="product-inner" data-reveal><div><div className="eyebrow">THE PRODUCT</div><h2>Take a look inside RestoFlow</h2><p>Open the product to try the restaurant tools for yourself.</p></div>{productUrl.trim() ? <a href={productUrl.trim()} className="btn btn-orange"><CirclePlay size={18} /> Open RestoFlow <ArrowUpRight size={17} /></a> : <span className="btn btn-orange product-placeholder" aria-disabled="true"><CirclePlay size={18} /> Open RestoFlow <ArrowUpRight size={17} /></span>}</div></div></section>
+      <section className="product" id="product" tabIndex={-1}><div className="wrap"><div className="product-inner" data-reveal><div><div className="eyebrow">THE PRODUCT</div><h2>Take a look inside mounoon</h2><p>Open the product to try the restaurant tools for yourself.</p></div>{productUrl.trim() ? <a href={productUrl.trim()} className="btn btn-orange"><CirclePlay size={18} /> Open mounoon <ArrowUpRight size={17} /></a> : <span className="btn btn-orange product-placeholder" aria-disabled="true"><CirclePlay size={18} /> Open mounoon <ArrowUpRight size={17} /></span>}</div></div></section>
     </main>
-    <footer><div className="wrap footer-main"><a href="#top" aria-label="RestoFlow home"><Brand /></a><nav aria-label="Footer navigation">{nav.map(([label,href]) => <a key={href} href={href}>{label}</a>)}<a href={productDestination}>Product <ArrowUpRight size={13} /></a></nav></div><div className="wrap footer-bottom">© {new Date().getFullYear()} RestoFlow</div></footer>
+    <footer><div className="wrap footer-main"><a href="#top" aria-label="mounoon home"><Brand /></a><nav aria-label="Footer navigation">{nav.map(([label,href]) => <a key={href} href={href}>{label}</a>)}<a href={productDestination}>Product <ArrowUpRight size={13} /></a></nav></div><div className="wrap footer-bottom">© {new Date().getFullYear()} mounoon</div></footer>
   </>;
 }

@@ -1,7 +1,7 @@
 import { ArrowUpRight, BadgeCheck, CalendarDays, ChartNoAxesCombined, ChevronDown, CircleCheck, CreditCard, Grid2X2, LayoutDashboard, QrCode, Settings, SlidersHorizontal, Store, Utensils } from 'lucide-react';
 
 export function Brand() {
-  return <span className="brand"><img src="/restoflow.svg" alt="" width="34" height="34" /><span>RestoFlow</span></span>;
+  return <span className="brand"><img src="/images/mounoon-logo.png" alt="mounoon" /></span>;
 }
 
 const food = [
@@ -47,7 +47,7 @@ export function Dashboard() {
 }
 
 export function ProductStage() {
-  return <div className="hero-stage" role="img" aria-label="Illustrative RestoFlow dashboard with sales charts, recent orders and a guest-facing digital menu">
+  return <div className="hero-stage" role="img" aria-label="Illustrative mounoon dashboard with sales charts, recent orders and a guest-facing digital menu">
     <div className="stage-tag"><span /> PRODUCT PREVIEW</div>
     <div className="stage-art" aria-hidden="true"><Dashboard /><div className="stage-phone"><GuestMenu /></div>
     <div className="paid-pop"><span><CircleCheck size={16} /></span><div><b>Payment received</b><small>Table 04 · ₹840</small></div></div></div>
