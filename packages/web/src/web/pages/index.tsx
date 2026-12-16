@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, Check, ChevronDown, CirclePlay, ClipboardList, CreditCard, Grid2X2, Menu, QrCode, SlidersHorizontal, X } from 'lucide-react';
+import { FaWhatsapp } from 'react-icons/fa';
 import { useState } from 'react';
 import { Brand, EditorVisual, FloorVisual, MenuVisual, PayVisual, ProductStage, SalesVisual } from '../components/product-visuals';
 import { faqs, productUrl } from '../site-content';
@@ -33,14 +34,14 @@ export default function Landing() {
     <header className="header" id="top" tabIndex={-1}><div className="wrap header-inner">
       <a href="#top" aria-label="mounoon home"><Brand /></a>
       <button type="button" className="mobile-toggle" onClick={() => setMobileNav(!mobileNav)} aria-label={mobileNav ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNav} aria-controls="site-nav">{mobileNav ? <X size={23} /> : <Menu size={23} />}</button>
-      <nav id="site-nav" className={mobileNav ? 'navbar is-open' : 'navbar'} aria-label="Main navigation">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMobileNav(false)}>{label}</a>)}<a className="mobile-product" href={productDestination} onClick={() => setMobileNav(false)}>Open product <ArrowUpRight size={15} /></a></nav>
+      <nav id="site-nav" className={mobileNav ? 'navbar is-open' : 'navbar'} aria-label="Main navigation">{nav.map(([label, href]) => <a key={href} href={href} onClick={() => setMobileNav(false)}>{label}</a>)}<details className="contact-menu"><summary>Contact us <ChevronDown size={14} /></summary><div className="contact-dropdown"><a href="https://wa.me/9779814460508" target="_blank" rel="noopener noreferrer" onClick={() => setMobileNav(false)}><FaWhatsapp className="whatsapp-icon" size={16} aria-hidden="true" />WhatsApp</a><a href="mailto:amrit.git.np@gmail.com" onClick={() => setMobileNav(false)}><svg className="gmail-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7v11" stroke="#4285F4" strokeWidth="2.5" strokeLinecap="round" /><path d="m4 7 8 6 8-6" stroke="#EA4335" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M20 7v11" stroke="#34A853" strokeWidth="2.5" strokeLinecap="round" /><path d="M4 18h16" stroke="#FBBC04" strokeWidth="2.5" strokeLinecap="round" /></svg>Gmail</a></div></details><a className="mobile-product" href={productDestination} onClick={() => setMobileNav(false)}>Open product <ArrowUpRight size={15} /></a></nav>
       <div className="header-actions"><a href={productDestination}>Open product <ArrowUpRight size={14} /></a><a className="btn btn-orange btn-sm" href="#pricing">Try free <ArrowRight size={15} /></a></div>
     </div></header>
 
     <main id="main" tabIndex={-1}>
       <section className="hero"><div className="wrap hero-inner">
         <div className="hero-copy">
-          <div className="eyebrow hero-label"><span /> RESTAURANT MANAGEMENT SOFTWARE</div>
+          {/* <div className="eyebrow hero-label"><span /> RESTAURANT MANAGEMENT SOFTWARE</div> */}
           <h1>Restaurant management<br className="hero-break" /> made simple.</h1>
           <p>Manage your QR menu, payments, sales and tables in one place, so your team can focus on serving guests.</p>
           <div className="hero-actions"><a href="#pricing" className="btn btn-orange">Try it free for a week <ArrowRight size={18} /></a><a href="#features" className="btn btn-outline">Explore features <ArrowDown size={16} /></a></div>
