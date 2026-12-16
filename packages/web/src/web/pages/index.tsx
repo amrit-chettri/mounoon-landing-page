@@ -41,7 +41,7 @@ export default function Landing() {
       <section className="hero"><div className="wrap hero-inner">
         <div className="hero-copy">
           <div className="eyebrow hero-label"><span /> RESTAURANT MANAGEMENT SOFTWARE</div>
-          <h1>Run your restaurant<br className="hero-break" /> from one place.</h1>
+          <h1>Restaurant management<br className="hero-break" /> made simple.</h1>
           <p>Manage your QR menu, payments, sales and tables in one place, so your team can focus on serving guests.</p>
           <div className="hero-actions"><a href="#pricing" className="btn btn-orange">Try it free for a week <ArrowRight size={18} /></a><a href="#features" className="btn btn-outline">Explore features <ArrowDown size={16} /></a></div>
           <div className="hero-note"><CalendarDays size={15} /> 7-day free demo</div>
