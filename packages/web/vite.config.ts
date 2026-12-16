@@ -1,4 +1,4 @@
-import { defineConfig, loadEnv } from "vite";
+import { defineConfig, loadEnv, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import path from "path";
@@ -8,6 +8,16 @@ import assetOptimizerPlugin from "./vite/__plugins/asset-optimizer-plugin";
 import ports from "../../__ports.cjs";
 
 const root = path.resolve(__dirname, "../..");
+
+const mounoonAnalyticsAssetPlugin: Plugin = {
+  name: "mounoon-analytics-asset",
+  transformIndexHtml: {
+    order: "post",
+    handler(html) {
+      return html.replaceAll('src="/runable.js"', 'src="/mounoon.js"');
+    },
+  },
+};
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, root, "");
@@ -21,6 +31,7 @@ export default defineConfig(({ mode }) => {
       honoDevPlugin(),
       react(),
       runableAnalyticsPlugin(),
+      mounoonAnalyticsAssetPlugin,
       tailwind(),
       assetOptimizerPlugin(),
     ],
