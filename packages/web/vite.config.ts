@@ -14,7 +14,13 @@ const mounoonAnalyticsAssetPlugin: Plugin = {
   transformIndexHtml: {
     order: "post",
     handler(html) {
-      return html.replaceAll('src="/runable.js"', 'src="/mounoon.js"');
+      return html.replace(/<script\b[^>]*>/g, (tag) =>
+        tag.includes('src="/runable.js"')
+          ? tag
+              .replace('src="/runable.js"', 'src="/mounoon.js"')
+              .replace(/\s+data-debug="[^"]*"/, "")
+          : tag,
+      );
     },
   },
 };
