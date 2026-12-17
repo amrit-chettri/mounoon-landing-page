@@ -20,7 +20,7 @@ export default function App() {
         <Route path="/about" component={About} />
         <Route path="/contact" component={Contact} />
         <Route>
-          <Landing />
+          <section className="page-intro"><div className="wrap"><div className="eyebrow">404</div><h1>Page not found</h1><p>The page you requested does not exist.</p></div></section>
         </Route>
       </Switch>
     </Layout>

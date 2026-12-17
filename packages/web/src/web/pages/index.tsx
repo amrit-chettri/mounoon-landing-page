@@ -1,9 +1,7 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, CalendarDays, CirclePlay } from 'lucide-react';
+import { ArrowDown, ArrowRight, CalendarDays } from 'lucide-react';
 import { Link } from 'wouter';
 import { ProductStage } from '../components/product-visuals';
-import { productUrl } from '../site-content';
-
-const productDestination = productUrl.trim();
+import { FAQSection, FeaturesSection, HowItWorksSection, PricingSection, ProductSection } from '../components/site-sections';
 
 export default function Landing() {
   return (
@@ -17,7 +15,11 @@ export default function Landing() {
         </div>
         <ProductStage />
       </div></section>
-      <section className="product" id="product" tabIndex={-1}><div className="wrap"><div className="product-inner" data-reveal><div><div className="eyebrow">THE PRODUCT</div><h2>Take a look inside mounoon</h2><p>Open the product to try the restaurant tools for yourself.</p></div>{productDestination ? <a href={productDestination} target="_blank" rel="noopener noreferrer" className="btn btn-orange"><CirclePlay size={18} /> Open mounoon <ArrowUpRight size={17} /></a> : <span className="btn btn-orange product-placeholder" aria-disabled="true"><CirclePlay size={18} /> Open mounoon <ArrowUpRight size={17} /></span>}</div></div></section>
+      <FeaturesSection />
+      <HowItWorksSection />
+      <PricingSection />
+      <FAQSection />
+      <ProductSection />
     </>
   );
 }

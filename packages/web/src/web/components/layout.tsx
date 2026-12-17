@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 import { Brand } from "./product-visuals";
 import { useLandingMotion } from "../hooks/use-landing-motion";
 import { productUrl } from "../site-content";
@@ -10,7 +11,6 @@ const navItems = [
   ["How it works", "/how-it-works"],
   ["Pricing", "/pricing"],
   ["FAQ", "/faq"],
-  ["About", "/about"],
 ] as const;
 
 const pageMeta: Record<string, { title: string; description: string }> = {
@@ -73,6 +73,14 @@ export default function Layout({ children }: { children: ReactNode }) {
     const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
     description?.setAttribute("content", meta.description);
     document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute("href", `https://mounoon.com${location === "/" ? "/" : location}`);
+
+    const revealFrame = window.requestAnimationFrame(() => {
+      document.querySelectorAll("[data-reveal]").forEach((element) => {
+        element.setAttribute("data-revealed", "");
+      });
+    });
+
+    return () => window.cancelAnimationFrame(revealFrame);
   }, [location]);
 
   const closeMobileNav = () => setMobileNav(false);
@@ -97,7 +105,16 @@ export default function Layout({ children }: { children: ReactNode }) {
             {navItems.map(([label, href]) => (
               <NavLink key={href} href={href} label={label} onNavigate={closeMobileNav} />
             ))}
-            <NavLink href="/contact" label="Contact us" onNavigate={closeMobileNav} />
+            <details className="contact-menu">
+              <summary className={location === "/contact" ? "active" : undefined}>Contact us <ChevronDown size={14} /></summary>
+              <div className="contact-dropdown">
+                <Link href="/contact" onClick={closeMobileNav}>Contact page</Link>
+                <a href="https://wa.me/9779814460508" target="_blank" rel="noopener noreferrer" onClick={closeMobileNav}><FaWhatsapp className="whatsapp-icon" size={16} aria-hidden="true" />WhatsApp</a>
+                <a href="mailto:amrit.git.np@gmail.com" onClick={closeMobileNav}>
+                  <svg className="gmail-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7v11" stroke="#4285F4" strokeWidth="2.5" strokeLinecap="round" /><path d="m4 7 8 6 8-6" stroke="#EA4335" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /><path d="M20 7v11" stroke="#34A853" strokeWidth="2.5" strokeLinecap="round" /><path d="M4 18h16" stroke="#FBBC04" strokeWidth="2.5" strokeLinecap="round" /></svg>Gmail
+                </a>
+              </div>
+            </details>
             <a className="mobile-product" href={productUrl.trim()} onClick={closeMobileNav}>Open product <ArrowUpRight size={15} /></a>
           </nav>
           <div className="header-actions">
@@ -107,7 +124,7 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="route-page" key={location}>
+      <main id="main" tabIndex={-1} className="route-page">
         {children}
       </main>
 

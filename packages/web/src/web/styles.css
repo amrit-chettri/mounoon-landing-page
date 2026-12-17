@@ -130,6 +130,9 @@
   .nav-link.active {
     color: var(--burnt);
   }
+  .navbar .contact-menu>summary.active {
+    color: var(--burnt);
+  }
   .route-page {
     min-height: 55vh;
   }
