@@ -24,10 +24,10 @@ export function GuestMenu() {
 const chart = 'M0 75 C16 72 22 53 38 57 S60 82 75 64 S99 56 112 45 S130 66 151 49 S172 18 190 29 S210 51 227 34 S250 25 264 13 S282 28 300 8';
 export function Trend({ id }: { id: string }) {
   return <svg className="trend" viewBox="0 0 300 94" preserveAspectRatio="none" fill="none">
-    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#f76232" stopOpacity=".26" /><stop offset="1" stopColor="#f76232" stopOpacity="0" /></linearGradient></defs>
+    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stopColor="#d92d3b" stopOpacity=".26" /><stop offset="1" stopColor="#d92d3b" stopOpacity="0" /></linearGradient></defs>
     {[14,37,60,83].map(y => <path key={y} d={`M0 ${y} H300`} stroke="#eceef1" strokeDasharray="3 3" />)}
     <path d={`${chart} L300 94 H0 Z`} fill={`url(#${id})`} />
-    <path d={chart} stroke="#eb6337" strokeWidth="2.3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+    <path d={chart} stroke="#d92d3b" strokeWidth="2.3" vectorEffect="non-scaling-stroke" strokeLinecap="round" />
   </svg>;
 }
 

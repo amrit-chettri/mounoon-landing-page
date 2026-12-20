@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import { Brand } from "./product-visuals";
 import { useLandingMotion } from "../hooks/use-landing-motion";
@@ -99,7 +99,11 @@ export default function Layout({ children }: { children: ReactNode }) {
             aria-expanded={mobileNav}
             aria-controls="site-nav"
           >
-            {mobileNav ? <X size={23} /> : <Menu size={23} />}
+            {mobileNav ? <X size={23} /> : (
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 6.5h16M4 12h11M4 17.5h7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            )}
           </button>
           <nav id="site-nav" className={mobileNav ? "navbar is-open" : "navbar"} aria-label="Main navigation">
             {navItems.map(([label, href]) => (

@@ -247,3 +247,207 @@
       padding: 18px;
     }
   }
+
+  :root {
+    --orange: #d92d3b;
+    --burnt: #a61e2d;
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgb(255 255 255 / 82%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
+  }
+
+  .hero h1 {
+    font-weight: 650;
+  }
+
+  .hero-accent-red {
+    color: var(--orange);
+  }
+
+  .hero-accent-green {
+    color: #168348;
+  }
+
+  .hero-accent-yellow {
+    color: #b58900;
+  }
+
+  .btn-orange {
+    color: #fff;
+  }
+
+  .btn-orange:not([aria-disabled]):hover {
+    background: #bd2330;
+  }
+
+  .btn-orange {
+    box-shadow: 0 2px 3px rgb(166 30 45 / 16%);
+  }
+
+  .btn-outline:hover {
+    border-color: #e4a0a6;
+    background: #fff7f7;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline-color: #a61e2d;
+  }
+
+  .hero {
+    background: radial-gradient(ellipse at 88% 43%, #ffe5e7 0%, transparent 56%), linear-gradient(180deg, #fcfaf7, #fffdfb);
+  }
+
+  .hero-label {
+    border-color: #f0c2c6;
+    background: #fff1f2;
+  }
+
+  .contact-dropdown a:hover {
+    background: #fff5f5;
+  }
+
+  .dash-active svg {
+    color: #f05a64;
+  }
+
+  .dash-account > span,
+  .dash-avatar {
+    background: #ffe0e2;
+    color: #a61e2d;
+  }
+
+  .dash-chart small {
+    color: #a61e2d;
+  }
+
+  .feature-icon,
+  .contact-icon {
+    background: #fff0f1;
+    color: #a61e2d;
+  }
+
+  @media (max-width: 680px) {
+    .header-inner > a .brand img {
+      width: 104px;
+    }
+
+    .mobile-toggle {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+
+    .mobile-toggle svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .navbar {
+      top: calc(100% + 8px);
+      right: auto;
+      left: 50%;
+      width: calc(100% - 32px);
+      transform: translateX(-50%);
+      border: 1px solid #eadcde;
+      border-radius: 28px;
+      background: rgb(255 255 255 / 96%);
+      box-shadow: 0 12px 30px rgb(20 27 43 / 12%);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+  }
+
+  @media (min-width: 901px) {
+    .navbar {
+      gap: 18px;
+      min-height: 46px;
+      padding-inline: 12px;
+      border: 1px solid #eadcde;
+      border-radius: 999px;
+      background: rgb(255 255 255 / 62%);
+      box-shadow: 0 2px 8px rgb(20 27 43 / 4%);
+    }
+
+    .navbar .nav-link {
+      padding-block: 14px;
+    }
+
+    .navbar .nav-link::after {
+      bottom: 7px;
+    }
+
+    .navbar .contact-menu > summary {
+      padding-block: 14px;
+    }
+  }
+
+  .editor-head small,
+  .plan-name span {
+    background: #ffe5e7;
+    color: #a61e2d;
+  }
+
+  .floor-grid > span.busy {
+    border-color: #e69ba2;
+    background: #fff0f1;
+    color: #8f2731;
+  }
+
+  .step {
+    border-color: #f0c2c6;
+    background: #fff1f2;
+    color: #a61e2d;
+  }
+
+  .plan-primary {
+    background: #fff8f8;
+    border-color: #e69ba2;
+  }
+
+  .plan-primary .billing,
+  .plan li svg,
+  .faq-list summary small,
+  .faq-list details[open] summary > svg {
+    color: #a61e2d;
+  }
+
+  .product .eyebrow {
+    color: #ffb1b7;
+  }
+
+  .card-stack::before {
+    border-color: #e8a7ad;
+    background: #fff0f1;
+  }
+
+  .card-stack::after {
+    background: #fff7f7;
+  }
+
+  .card-stack:hover > article {
+    border-color: #df929a;
+  }
+
+  .page-intro {
+    background: radial-gradient(ellipse at 82% 48%, #ffe5e7 0%, transparent 48%), #fcfaf7;
+  }
+
+  .contact-card:hover {
+    border-color: #df929a;
+  }
+
+  .contact-icon {
+    background: #fff0f1;
+    color: #a61e2d;
+  }
